@@ -1,0 +1,1 @@
+{"name":"SwimPace Pro — 游泳計時鐘","short_name":"Pace Clock","description":"專業泳池數位配速計時鐘：LED 超大數位鐘、包乾課表、配速換算與分段碼表，支援離線與防誤觸鎖定。","start_url":"/Pace-Clock/","display":"fullscreen","background_color":"#09090b","theme_color":"#09090b","lang":"en","scope":"/Pace-Clock/","orientation":"any","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
