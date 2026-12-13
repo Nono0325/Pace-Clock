@@ -48,14 +48,26 @@ export const WetHandLockOverlay: React.FC<WetHandLockOverlayProps> = ({
 
   if (!locked) return null;
 
-  const startHold = (e: React.PointerEvent) => {
+  const startHold = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unsupported
+    }
     startRef.current = performance.now();
     setHolding(true);
   };
 
-  const stopHold = (e: React.PointerEvent) => {
+  const stopHold = (e: React.PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore release errors
+    }
     startRef.current = null;
     setHolding(false);
   };
@@ -69,6 +81,7 @@ export const WetHandLockOverlay: React.FC<WetHandLockOverlayProps> = ({
     <div
       className="fixed inset-0 z-40 flex flex-col items-end justify-end p-4 sm:p-6 select-none touch-none"
       onClick={handleScreenTap}
+      onContextMenu={(e) => e.preventDefault()}
     >
       {/* Subtle splash hint when screen is tapped while locked */}
       {splashHint && (
@@ -89,13 +102,15 @@ export const WetHandLockOverlay: React.FC<WetHandLockOverlayProps> = ({
         type="button"
         onPointerDown={startHold}
         onPointerUp={stopHold}
-        onPointerLeave={stopHold}
         onPointerCancel={stopHold}
-        className="relative overflow-hidden flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-bold text-sm shadow-2xl cursor-pointer backdrop-blur-md active:scale-95 transition-transform"
+        onContextMenu={(e) => e.preventDefault()}
+        className="relative overflow-hidden flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-bold text-sm shadow-2xl cursor-pointer backdrop-blur-md active:scale-95 transition-transform select-none touch-none"
         style={{
-          backgroundColor: `${theme.surface}ee`,
+          backgroundColor: theme.surface,
           border: `2px solid ${holding ? '#22c55e' : theme.accent}`,
           color: theme.text,
+          WebkitTouchCallout: 'none',
+          WebkitUserSelect: 'none',
         }}
       >
         <div

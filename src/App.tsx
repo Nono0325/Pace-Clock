@@ -462,8 +462,12 @@ export function App() {
 
       {/* Top Navigation & Poolside Toolbar */}
       <header
-        className={`relative z-20 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 border-b transition-opacity duration-300 ${
-          timer.running && !screenLocked ? 'opacity-80 hover:opacity-100' : 'opacity-100'
+        className={`relative z-20 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 border-b transition-opacity duration-200 ${
+          screenLocked
+            ? 'opacity-0 pointer-events-none'
+            : timer.running
+              ? 'opacity-80 hover:opacity-100'
+              : 'opacity-100'
         }`}
         style={{
           backgroundColor: `${theme.surface}d8`,
@@ -658,7 +662,9 @@ export function App() {
 
       {/* Bottom Poolside Touch Control Bar (Oversized Buttons for Wet Hands) */}
       <footer
-        className="relative z-20 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3 border-t shrink-0"
+        className={`relative z-20 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 py-3 border-t shrink-0 transition-opacity duration-200 ${
+          screenLocked ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
         style={{
           backgroundColor: `${theme.surface}e6`,
           borderColor: theme.border,
